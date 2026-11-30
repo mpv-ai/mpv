@@ -88,3 +88,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Fri Nov 27: half day, check ran after the 1:00 PM close; flat
 - Up day (SPY 728.73 +1.7%, QQQ +2.7%): no RSI2 dip possible, and all four indexes are still below their 200d SMAs. No trade. Book $2,936.08 cash.
+
+## Mon Nov 30: flat, no entries
+- Rebound continues (SPY 734.28). No RSI2 dips; book $2,936.08 cash. Data: Nov 25 and Nov 27 (half day) bars added.
