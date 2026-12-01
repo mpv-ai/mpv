@@ -91,3 +91,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Mon Nov 30: flat, no entries
 - Rebound continues (SPY 734.28). No RSI2 dips; book $2,936.08 cash. Data: Nov 25 and Nov 27 (half day) bars added.
+
+## Tue Dec 1: flat, no entries
+- Rally continues (SPY 739.82, QQQ +1.9%, SOXX +5.4%). RSI2 high everywhere: no signals. Book $2,936.08 cash.
