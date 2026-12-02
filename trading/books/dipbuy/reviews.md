@@ -94,3 +94,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Tue Dec 1: flat, no entries
 - Rally continues (SPY 739.82, QQQ +1.9%, SOXX +5.4%). RSI2 high everywhere: no signals. Book $2,936.08 cash.
+
+## Wed Dec 2: flat, no entries
+- Quiet day (SPY 740.06). No RSI2 dips; book $2,936.08 cash.
