@@ -97,3 +97,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Wed Dec 2: flat, no entries
 - Quiet day (SPY 740.06). No RSI2 dips; book $2,936.08 cash.
+
+## Thu Dec 3
+- 3:47 PM check: no signal. RSI(2) 76–81 on all four indexes; only SPY is above its 200-day SMA. Book flat, $2,936.08 cash.
