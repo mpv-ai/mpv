@@ -100,3 +100,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Thu Dec 3
 - 3:47 PM check: no signal. RSI(2) 76–81 on all four indexes; only SPY is above its 200-day SMA. Book flat, $2,936.08 cash.
+
+## Fri Dec 4
+- 3:47 PM check: no signal. A sharp down day (SPY −1.5%, QQQ −2.6%, SOXX −6.4%) pushed SPY below its 200-day SMA (728.18 vs 734.65), so its RSI(2) of 13.2 is not an entry. All four indexes are now in downtrends, and the rule stays out. Book flat, $2,936.08 cash.
