@@ -106,3 +106,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Mon Dec 7
 - 3:47 PM check: no signal. The selloff continued (SPY −1.0%, QQQ −1.6%, IWM −1.6%, SOXX −4.2%). RSI(2) is oversold on SPY (6.1) and IWM (7.6), but all four indexes are below their 200-day SMAs, so the trend filter blocks entries. Book flat, $2,936.08 cash.
+
+## Tue Dec 8
+- 3:47 PM check: no signal. A small bounce in SPY (+0.5%) and QQQ (+0.9%); IWM is still oversold (RSI(2) 6.1). All four indexes remain below their 200-day SMAs, so the trend filter keeps the book out. Book flat, $2,936.08 cash.
