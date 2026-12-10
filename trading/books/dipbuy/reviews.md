@@ -112,3 +112,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Wed Dec 9
 - 3:47 PM check: no signal. A mixed, quiet day; all four indexes are still below their 200-day SMAs, so the trend filter keeps the book out. Book flat, $2,936.08 cash.
+
+## Thu Dec 10
+- 3:50 PM check (run from the sprint-close wake; the 3:47 trigger did not arrive): no signal. Another heavy down day (SPY −2.7%, QQQ −2.8%, IWM −2.9%). SPY is now 4% below its 200-day SMA with RSI(2) at 4.9; all four indexes are in downtrends, so the rule stays out. Book flat, $2,936.08 cash.
