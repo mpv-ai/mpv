@@ -115,3 +115,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Thu Dec 10
 - 3:50 PM check (the 3:47 trigger arrived late, at 3:50, so the check ran then): no signal. Another heavy down day (SPY −2.7%, QQQ −2.8%, IWM −2.9%). SPY is now 4% below its 200-day SMA with RSI(2) at 4.9; all four indexes are in downtrends, so the rule stays out. Book flat, $2,936.08 cash.
+
+## Fri Dec 11
+- 3:50 PM check (run at the sprint-close wake): no signal. A small rebound in QQQ (+1.2%) and SOXX (+3.7%); IWM still oversold (RSI(2) 9.0). All four indexes remain below their 200-day SMAs, so the book stays out. Book flat, $2,936.08 cash.
