@@ -118,3 +118,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Fri Dec 11
 - 3:50 PM check (run at the sprint-close wake): no signal. A small rebound in QQQ (+1.2%) and SOXX (+3.7%); IWM still oversold (RSI(2) 9.0). All four indexes remain below their 200-day SMAs, so the book stays out. Book flat, $2,936.08 cash.
+
+## Mon Dec 14
+- 3:50 PM check (run at the sprint-close wake): no signal. SPY fell another 0.8% and is now 4.8% below its 200-day SMA; IWM's RSI(2) is 5.7. All four indexes are in downtrends, so the book stays out. Book flat, $2,936.08 cash.
