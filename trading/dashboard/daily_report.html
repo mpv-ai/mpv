@@ -1,0 +1,247 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.tr{display:grid;gap:36px;font-family:var(--font-anthropic-sans);color:var(--color-fg);font-variant-numeric:tabular-nums}
+.tr>*,.tr .card,.tr .plot{min-width:0}
+.tr h1{font:400 34px/1.15 var(--font-anthropic-serif);margin:0 0 8px}
+.tr h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.tr h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.tr p{margin:0;max-width:72ch;line-height:1.5}
+.tr .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);margin-bottom:14px}
+.tr .lead{font-size:18px}
+.tr .cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.tr .two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.tr .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.tr .kind{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.tr .big{font:400 32px/1.2 var(--font-anthropic-serif);margin:10px 0 2px;white-space:nowrap}
+.tr dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:14px 0 0;font-size:var(--cds-font-size-body)}
+.tr dt{color:var(--color-fg-muted)}.tr dd{margin:0;text-align:right;white-space:nowrap}
+.tr .up{color:var(--color-ok)}.tr .down{color:var(--color-bad)}
+.tr .plot{position:relative;margin-top:10px}.tr .plot svg{display:block;width:100%}
+.tr .plot text{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary)}
+.tr .plot text.strong{fill:var(--color-fg)}
+.tr .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--cds-font-size-body);margin-bottom:12px}
+.tr .key i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
+.tr .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:7px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2;line-height:1.5}
+.tr .scroll{overflow-x:auto}
+.tr table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.tr th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);text-align:right}
+.tr th,.tr td{padding:7px 10px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.tr th:first-child,.tr td:first-child,.tr .l{text-align:left}
+.tr details{font-size:var(--cds-font-size-body)}.tr summary{cursor:pointer;min-height:32px}
+.tr details li{margin:6px 0;max-width:78ch;line-height:1.5}
+</style>
+<div class="tr">
+<header>
+  <h1 id="top">Daily trading report</h1>
+  <p class="sub">Market close, <span data-draw="date" data-source="summary">—</span></p>
+  <p class="lead">Your real account ended the day at <b data-draw="v" data-fmt="usd" data-source="summary" data-where="account=live" data-field="value">—</b>, <b data-draw="v" data-fmt="chg" data-source="summary" data-where="account=live" data-field="day">—</b> on the day. <span data-draw="takeaway" data-source="summary signals">—</span></p>
+</header>
+
+<section>
+  <div class="cards" id="cards">
+    <div class="card" id="card-live" data-embeddable><h3>Robinhood ••3612</h3><span class="kind">Real money</span>
+      <div class="big" data-draw="v" data-fmt="usd" data-source="summary" data-where="account=live" data-field="value">—</div>
+      <div><span data-draw="v" data-fmt="sgn" data-source="summary" data-where="account=live" data-field="day">—</span> today</div>
+      <dl><dt>Since Oct 12</dt><dd data-draw="v" data-fmt="pct" data-source="summary" data-where="account=live" data-field="ret">—</dd>
+      <dt>SPY, same period</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=live" data-field="spy">—</dd>
+      <dt>Worst drop from a high</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=live" data-field="maxDrawdown">—</dd>
+      <dt>Held in cash</dt><dd data-draw="v" data-fmt="share" data-source="summary" data-where="account=live" data-field="cashPct">—</dd></dl></div>
+    <div class="card" id="card-long" data-embeddable><h3>Long-term portfolio</h3><span class="kind">Paper</span>
+      <div class="big" data-draw="v" data-fmt="usd" data-source="summary" data-where="account=long" data-field="value">—</div>
+      <div><span data-draw="v" data-fmt="sgn" data-source="summary" data-where="account=long" data-field="day">—</span> today</div>
+      <dl><dt>Since Oct 9</dt><dd data-draw="v" data-fmt="pct" data-source="summary" data-where="account=long" data-field="ret">—</dd>
+      <dt>SPY, same period</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=long" data-field="spy">—</dd>
+      <dt>Worst drop from a high</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=long" data-field="maxDrawdown">—</dd>
+      <dt>Held in cash</dt><dd data-draw="v" data-fmt="share" data-source="summary" data-where="account=long" data-field="cashPct">—</dd></dl></div>
+    <div class="card" id="card-dipbuy" data-embeddable><h3>Dip-buy</h3><span class="kind">Paper</span>
+      <div class="big" data-draw="v" data-fmt="usd" data-source="summary" data-where="account=dipbuy" data-field="value">—</div>
+      <div><span data-draw="v" data-fmt="sgn" data-source="summary" data-where="account=dipbuy" data-field="day">—</span> today</div>
+      <dl><dt>Since Oct 29</dt><dd data-draw="v" data-fmt="pct" data-source="summary" data-where="account=dipbuy" data-field="ret">—</dd>
+      <dt>SPY, same period</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=dipbuy" data-field="spy">—</dd>
+      <dt>Worst drop from a high</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=dipbuy" data-field="maxDrawdown">—</dd>
+      <dt>Held in cash</dt><dd data-draw="v" data-fmt="share" data-source="summary" data-where="account=dipbuy" data-field="cashPct">—</dd></dl></div>
+    <div class="card" id="card-sprint" data-embeddable><h3>Sprint day trading</h3><span class="kind">Paper, paused since Nov 9</span>
+      <div class="big" data-draw="v" data-fmt="usd" data-source="summary" data-where="account=sprint" data-field="value">—</div>
+      <div><span data-draw="v" data-fmt="sgn" data-source="summary" data-where="account=sprint" data-field="day">—</span> today</div>
+      <dl><dt>Since Oct 12</dt><dd data-draw="v" data-fmt="pct" data-source="summary" data-where="account=sprint" data-field="ret">—</dd>
+      <dt>SPY, same period</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=sprint" data-field="spy">—</dd>
+      <dt>Worst drop from a high</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=sprint" data-field="maxDrawdown">—</dd>
+      <dt>Held in cash</dt><dd data-draw="v" data-fmt="share" data-source="summary" data-where="account=sprint" data-field="cashPct">—</dd></dl></div>
+  </div>
+</section>
+
+<section>
+  <h2 id="returns">Return since each account started, against SPY</h2>
+  <p class="sub">All four charts share one scale. Accounts holding mostly cash move less than SPY in both directions.</p>
+  <div class="key"><span><i style="background:var(--dash-acct)" class="kacct"></i>Account</span><span><i style="background:var(--cds-chart-muted)"></i>SPY</span></div>
+  <div class="two">
+    <div class="card" id="nav-live" data-embeddable><h3>Robinhood ••3612</h3><div class="plot" style="min-height:210px" data-draw="nav" data-acct="live" data-source="nav"></div></div>
+    <div class="card" id="nav-long" data-embeddable><h3>Long-term portfolio</h3><div class="plot" style="min-height:210px" data-draw="nav" data-acct="long" data-source="nav"></div></div>
+    <div class="card" id="nav-dipbuy" data-embeddable><h3>Dip-buy</h3><div class="plot" style="min-height:210px" data-draw="nav" data-acct="dipbuy" data-source="nav"></div></div>
+    <div class="card" id="nav-sprint" data-embeddable><h3>Sprint day trading</h3><div class="plot" style="min-height:210px" data-draw="nav" data-acct="sprint" data-source="nav"></div></div>
+  </div>
+</section>
+
+<section>
+  <h2 id="signals">How close the dip-buy rule is to a trade</h2>
+  <p class="sub">It buys only when an index is above its 200-day average and its 2-day RSI, a short-term oversold gauge, is under 10. Both dots must sit in the shaded zone.</p>
+  <div class="two">
+    <div class="card" id="sig-trend" data-embeddable><h3>Distance from the 200-day average</h3><div class="plot" style="min-height:200px" data-draw="gap" data-source="signals"></div></div>
+    <div class="card" id="sig-rsi" data-embeddable><h3>2-day RSI</h3><div class="plot" style="min-height:200px" data-draw="rsi" data-source="signals"></div></div>
+  </div>
+</section>
+
+<section>
+  <h2 id="movers">What moved each portfolio today</h2>
+  <p class="sub">Dollar change per holding. The two charts have different scales, because the paper portfolio is far larger.</p>
+  <div class="two">
+    <div class="card" id="move-live" data-embeddable><h3>Robinhood ••3612</h3><div class="plot" style="min-height:150px" data-draw="move" data-acct="live" data-source="holdings"></div></div>
+    <div class="card" id="move-long" data-embeddable><h3>Long-term portfolio</h3><div class="plot" style="min-height:260px" data-draw="move" data-acct="long" data-source="holdings"></div></div>
+  </div>
+</section>
+
+<section>
+  <h2 id="trades">Every closed paper trade</h2>
+  <p class="sub">Profit or loss per trade, in order. The real account has made no day trades.</p>
+  <div class="two">
+    <div class="card" id="tr-sprint" data-embeddable><h3>Sprint day trading</h3><p class="kind"><span data-draw="v" data-fmt="int" data-source="summary" data-where="account=sprint" data-field="wins">—</span> of <span data-draw="v" data-fmt="int" data-source="summary" data-where="account=sprint" data-field="closed">—</span> made money, <span data-draw="v" data-fmt="sgn" data-source="summary" data-where="account=sprint" data-field="realized">—</span> in all</p><div class="plot" style="min-height:220px" data-draw="pnl" data-acct="sprint" data-source="trades"></div></div>
+    <div class="card" id="tr-dipbuy" data-embeddable><h3>Dip-buy</h3><p class="kind"><span data-draw="v" data-fmt="int" data-source="summary" data-where="account=dipbuy" data-field="wins">—</span> of <span data-draw="v" data-fmt="int" data-source="summary" data-where="account=dipbuy" data-field="closed">—</span> made money, <span data-draw="v" data-fmt="sgn" data-source="summary" data-where="account=dipbuy" data-field="realized">—</span> in all</p><div class="plot" style="min-height:220px" data-draw="pnl" data-acct="dipbuy" data-source="trades"></div></div>
+  </div>
+</section>
+
+<section>
+  <h2 id="holdings">Holdings</h2>
+  <p class="sub">Accounts that are fully in cash have no rows here.</p>
+  <div class="card scroll"><table data-source="holdings" data-row-key="id">
+    <thead><tr><th data-field="symbol">Holding</th><th class="l" data-field="account">Account</th><th data-field="value">Value</th><th data-field="weight">Share</th><th data-field="day">Today</th><th data-field="gain">Gain or loss</th><th data-field="qty">Shares</th><th data-field="avg">Avg cost</th><th data-field="price">Price</th></tr></thead>
+    <tbody data-draw="rows"></tbody></table></div>
+</section>
+
+<details><summary>How these numbers are worked out</summary><ul>
+  <li>Values use the last regular-session price at 4:00 PM ET, so they can differ slightly from what Robinhood shows after hours.</li>
+  <li>The real account's history is rebuilt from today's shares and cash and the filled orders. It assumes no deposits or withdrawals since Oct 12. Dividends received since then count as if they were there from the start, a difference of a few dollars.</li>
+  <li>The paper books don't collect dividends, and SPY's line leaves them out too. This understates the long-term portfolio, which holds bond funds.</li>
+  <li>Past Bitcoin and Ether prices are estimated from the IBIT and ETHA funds. Together they are about 2% of the long-term portfolio.</li>
+  <li>The Robinhood account holds real money. Nothing on this page places orders.</li>
+</ul></details>
+</div>
+<script>
+const ok = id => { const g = dash.data(id); return g.status === 'ok' ? g.data : null; };
+const fail = (el, id) => { el.textContent = dash.data(id).status === 'error' ? 'This data failed to load.' : '—'; };
+const usd = d3.format(',.2f'), tone = x => x > 0 ? 'up' : x < 0 ? 'down' : '';
+const sgn = x => (x > 0 ? '+$' : x < 0 ? '−$' : '$') + usd(Math.abs(x));
+const pc = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(2) + '%';
+const day = d3.utcFormat('%b %-d'), D = s => new Date(s + 'T00:00:00Z');
+const A = 'var(--dash-acct)', NAMES = {live: 'Robinhood ••3612', long: 'Long-term', dipbuy: 'Dip-buy', sprint: 'Sprint'};
+document.querySelectorAll('.tr').forEach(e => e.style.setProperty('--dash-acct', dash.colors[0]));
+
+dash.draw('v', el => {
+  const rows = ok('summary'); if (!rows) return void (el.textContent = '—');
+  const r = rows.find(x => x.account === el.dataset.where.split('=')[1]); if (!r) return void (el.textContent = '—');
+  const x = r[el.dataset.field], f = el.dataset.fmt;
+  el.classList.remove('up', 'down');
+  if ((f === 'sgn' || f === 'pct' || f === 'chg') && tone(x)) el.classList.add(tone(x));
+  el.textContent = f === 'usd' ? '$' + usd(x) : f === 'sgn' ? sgn(x) : f === 'chg' ? (x > 0 ? 'up $' : x < 0 ? 'down $' : 'a change of $') + usd(Math.abs(x)) : f === 'int' ? String(x) : f === 'share' ? x.toFixed(2) + '%' : pc(x);
+});
+dash.draw('date', el => { const r = ok('summary'); el.textContent = r ? d3.utcFormat('%A, %B %-d, %Y')(D(r[0].asOf)) : '—'; });
+dash.draw('takeaway', el => {
+  const s = ok('summary'), g = ok('signals'); if (!s || !g) return void (el.textContent = '—');
+  const buy = g.filter(x => x.state === 'Buy signal'), up = g.filter(x => x.gap > 0), beat = s.filter(x => x.vsSpy > 0).length;
+  const near = d3.greatest(g, x => x.gap);
+  el.textContent = (buy.length ? `The dip-buy rule has a buy signal on ${buy.map(x => x.index).join(' and ')}.`
+    : up.length ? `The dip-buy rule has no signal: ${up.map(x => x.index).join(', ')} ${up.length > 1 ? 'are' : 'is'} in an uptrend but not oversold.`
+    : `The dip-buy rule is still blocked, with all four indexes below their 200-day averages; ${near.index} is closest, ${Math.abs(near.gap).toFixed(2)}% under.`)
+    + (beat ? ` ${beat === 4 ? 'All four accounts are' : beat + ' of 4 accounts are'} ahead of SPY since they started, though they held a lot of cash or bonds, so this isn’t proof of skill.` : ' No account is ahead of SPY since it started.');
+});
+
+function tipOn(el) { const t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.append(t);
+  return {show(x, y, lines) { t.replaceChildren(...lines.map(l => { const d = document.createElement('div'); d.textContent = l; return d; })); t.hidden = false;
+    const w = t.offsetWidth, W = el.clientWidth; t.style.left = Math.max(0, Math.min(W - w, x + 12 + w > W ? x - w - 12 : x + 12)) + 'px'; t.style.top = Math.max(0, y) + 'px'; }, hide() { t.hidden = true; }}; }
+const svgIn = (el, h, label) => { el.replaceChildren(); const w = el.clientWidth || 320;
+  return [d3.select(el).append('svg').attr('width', w).attr('height', h).attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img').attr('aria-label', label), w]; };
+
+dash.draw('nav', el => {
+  const all = ok('nav'); if (!all) return fail(el, 'nav');
+  const id = el.dataset.acct, r = all.filter(x => x.account === id); if (!r.length) return fail(el, 'nav');
+  const L = r[r.length - 1], h = 210, m = {t: 12, r: 92, b: 24, l: 40};
+  const [svg, w] = svgIn(el, h, `${NAMES[id]} ${pc(L.ret)}, SPY ${pc(L.spy)} since ${day(D(r[0].date))}`);
+  const x = d3.scaleUtc(d3.extent(r, q => D(q.date)), [m.l, w - m.r]);
+  const y = d3.scaleLinear([d3.min(all, q => Math.min(q.ret, q.spy)), d3.max(all, q => Math.max(q.ret, q.spy, 1))], [h - m.b, m.t]).nice(4);
+  const yt = y.ticks(4);
+  svg.append('g').selectAll('line').data(yt).join('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y).attr('y2', y).style('stroke', q => q ? 'var(--cds-chart-grid)' : 'var(--cds-chart-reference)');
+  svg.append('g').selectAll('text').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '.32em').attr('text-anchor', 'end').text(q => (q < 0 ? '−' : '') + Math.abs(q) + '%');
+  const xt = [r[0], r[r.length >> 1], L];
+  svg.append('g').selectAll('text').data(xt).join('text').attr('x', q => x(D(q.date))).attr('y', h - 6).attr('text-anchor', (q, i) => ['start', 'middle', 'end'][i]).text(q => day(D(q.date)));
+  const line = k => d3.line(q => x(D(q.date)), q => y(q[k]))(r);
+  for (const [k, c] of [['spy', 'var(--cds-chart-muted)'], ['ret', A]]) {
+    svg.append('path').attr('d', line(k)).attr('fill', 'none').attr('stroke-linejoin', 'round').attr('stroke-width', 2).style('stroke', c);
+    svg.append('circle').attr('cx', x(D(L.date))).attr('cy', y(L[k])).attr('r', 4).style('fill', c).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  }
+  let a = y(L.ret), b = y(L.spy); if (Math.abs(a - b) < 15) { const c = (a + b) / 2, s = a <= b ? 1 : -1; a = c - 7.5 * s; b = c + 7.5 * s; }
+  svg.append('text').attr('class', 'strong').attr('x', w - m.r + 9).attr('y', a).attr('dy', '.32em').text('Acct ' + pc(L.ret));
+  svg.append('text').attr('x', w - m.r + 9).attr('y', b).attr('dy', '.32em').text('SPY ' + pc(L.spy));
+  const cur = svg.append('line').attr('y1', m.t).attr('y2', h - m.b).style('stroke', 'var(--cds-chart-axis)').style('visibility', 'hidden'), tip = tipOn(el);
+  const bis = d3.bisector(q => D(q.date)).center;
+  svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', Math.max(0, w - m.l - m.r)).attr('height', h).attr('fill', 'transparent')
+    .on('pointermove pointerdown', e => { const q = r[bis(r, x.invert(d3.pointer(e)[0]))], X = x(D(q.date)); cur.attr('x1', X).attr('x2', X).style('visibility', null);
+      tip.show(X, 14, [day(D(q.date)), 'Value $' + usd(q.value), 'Account ' + pc(q.ret), 'SPY ' + pc(q.spy)]); })
+    .on('pointerleave', () => { cur.style('visibility', 'hidden'); tip.hide(); });
+});
+
+function strip(el, k, dom, zone, fmt, zoneText, name) {
+  const r = ok('signals'); if (!r) return fail(el, 'signals');
+  const h = 200, m = {t: 30, r: 58, b: 12, l: 52}, [svg, w] = svgIn(el, h, name + ': ' + r.map(q => q.index + ' ' + fmt(q[k])).join(', '));
+  const D0 = dom(r), x = d3.scaleLinear(D0, [m.l, w - m.r]).clamp(true), y = d3.scalePoint(r.map(q => q.index), [m.t + 20, h - m.b - 14]);
+  const z = zone(D0);
+  svg.append('rect').attr('x', x(z[0])).attr('width', x(z[1]) - x(z[0])).attr('y', m.t).attr('height', h - m.t - m.b).attr('rx', 3).style('fill', 'var(--color-ok)').style('opacity', .16);
+  const right = z[1] === D0[1];
+  svg.append('text').attr('x', right ? x(z[1]) : x(z[0])).attr('y', m.t - 9).attr('text-anchor', right ? 'end' : 'start').text(zoneText);
+  const g = svg.append('g').selectAll('g').data(r).join('g').attr('transform', q => `translate(0,${y(q.index)})`);
+  g.append('line').attr('x1', m.l).attr('x2', w - m.r).style('stroke', 'var(--cds-chart-grid)');
+  g.append('text').attr('class', 'strong').attr('dy', '.32em').text(q => q.index);
+  g.append('circle').attr('cx', q => x(q[k])).attr('r', 6).style('fill', A).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  g.append('text').attr('class', 'strong').attr('x', w).attr('dy', '.32em').attr('text-anchor', 'end').text(q => fmt(q[k]));
+  const tip = tipOn(el);
+  g.append('rect').attr('y', -16).attr('width', w).attr('height', 32).attr('fill', 'transparent').on('pointermove pointerdown', (e, q) => tip.show(d3.pointer(e, svg.node())[0], y(q.index) - 40, [`${q.index} $${usd(q.close)}, ${pc(q.day)} today`, `200-day average $${usd(q.avg200)}`, `2-day RSI ${q.rsi2}`, `${q.state} (buys ${q.buys})`])).on('pointerleave', tip.hide);
+}
+dash.draw('gap', el => strip(el, 'gap', r => [Math.min(-5, d3.min(r, q => q.gap) * 1.1), Math.max(5, d3.max(r, q => q.gap) * 1.1)], d => [0, d[1]], pc, 'Uptrend', 'Distance from 200-day average'));
+dash.draw('rsi', el => strip(el, 'rsi2', () => [0, 100], () => [0, 10], x => x.toFixed(1), 'Oversold, under 10', '2-day RSI'));
+
+dash.draw('move', el => {
+  const all = ok('holdings'); if (!all) return fail(el, 'holdings');
+  const r = all.filter(q => q.account === el.dataset.acct).sort((a, b) => b.day - a.day); if (!r.length) return void (el.textContent = 'All in cash today.');
+  const rh = 27, h = r.length * rh + 8, [svg, w] = svgIn(el, h, 'Change today: ' + r.map(q => q.symbol + ' ' + sgn(q.day)).join(', '));
+  const lo = Math.min(0, d3.min(r, q => q.day)), hi = Math.max(0, d3.max(r, q => q.day)), x = d3.scaleLinear([lo, hi || 1], [lo < 0 ? 128 : 56, w - (hi > 0 ? 72 : 60)]);
+  const g = svg.append('g').selectAll('g').data(r).join('g').attr('transform', (q, i) => `translate(0,${i * rh + 4})`);
+  g.append('text').attr('class', 'strong').attr('y', rh / 2).attr('dy', '.32em').text(q => q.symbol);
+  g.append('rect').attr('x', q => x(Math.min(0, q.day))).attr('width', q => Math.max(1, Math.abs(x(q.day) - x(0)))).attr('y', 5).attr('height', rh - 10).attr('rx', 3).style('fill', q => q.day < 0 ? 'var(--color-bad)' : 'var(--color-ok)');
+  g.append('text').attr('x', q => x(q.day) + (q.day < 0 ? -6 : 6)).attr('y', rh / 2).attr('dy', '.32em').attr('text-anchor', q => q.day < 0 ? 'end' : 'start').text(q => sgn(q.day));
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y2', h).style('stroke', 'var(--cds-chart-reference)');
+  const tip = tipOn(el);
+  g.append('rect').attr('width', w).attr('height', rh).attr('fill', 'transparent').on('pointermove pointerdown', (e, q) => tip.show(d3.pointer(e, svg.node())[0], r.indexOf(q) * rh - 20, [`${q.symbol}: ${sgn(q.day)} today`, `Worth $${usd(q.value)}, ${q.weight}% of account`, `${sgn(q.gain)} since bought`])).on('pointerleave', tip.hide);
+});
+
+dash.draw('pnl', el => {
+  const all = ok('trades'); if (!all) return fail(el, 'trades');
+  const r = all.filter(q => q.book === el.dataset.acct); if (!r.length) return void (el.textContent = 'No closed trades yet.');
+  const h = 220, m = {t: 18, r: 4, b: 24, l: 44}, [svg, w] = svgIn(el, h, 'Profit or loss per closed trade: ' + r.map(q => q.symbol + ' ' + sgn(q.pnl)).join(', '));
+  const x = d3.scaleBand(r.map(q => q.id), [m.l, w - m.r]).paddingInner(.2).paddingOuter(.1), y = d3.scaleLinear([Math.min(0, d3.min(all, q => q.pnl)), Math.max(0, d3.max(all, q => q.pnl))], [h - m.b, m.t]).nice(4), yt = y.ticks(4);
+  svg.append('g').selectAll('line').data(yt).join('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y).attr('y2', y).style('stroke', q => q ? 'var(--cds-chart-grid)' : 'var(--cds-chart-reference)');
+  svg.append('g').selectAll('text').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '.32em').attr('text-anchor', 'end').text(q => (q < 0 ? '−$' : '$') + Math.abs(q));
+  const bw = Math.min(40, x.bandwidth()), tip = tipOn(el), cx = q => x(q.id) + x.bandwidth() / 2;
+  svg.append('g').selectAll('rect').data(r).join('rect').attr('x', q => cx(q) - bw / 2).attr('width', bw).attr('rx', 3).attr('y', q => y(Math.max(0, q.pnl))).attr('height', q => Math.max(1, Math.abs(y(q.pnl) - y(0)))).style('fill', q => q.pnl < 0 ? 'var(--color-bad)' : 'var(--color-ok)');
+  const ends = r.length > 1 ? [r[0], r[r.length - 1]] : [r[0]];
+  svg.append('g').selectAll('text').data(ends).join('text').attr('x', (q, i) => i ? w - m.r : m.l).attr('y', h - 6).attr('text-anchor', (q, i) => i ? 'end' : 'start').text(q => day(D(q.date)));
+  const lab = r.length <= 5 ? r : [d3.greatest(r, q => q.pnl), d3.least(r, q => q.pnl)];
+  svg.append('g').selectAll('text').data(lab).join('text').attr('class', 'strong').attr('text-anchor', 'middle').attr('x', q => Math.max(m.l + 22, Math.min(w - 26, cx(q)))).attr('y', q => q.pnl < 0 ? y(q.pnl) + 13 : y(q.pnl) - 5).text(q => sgn(q.pnl));
+  svg.append('g').selectAll('rect').data(r).join('rect').attr('x', q => x(q.id)).attr('width', x.step()).attr('height', h).attr('fill', 'transparent').on('pointermove pointerdown', (e, q) => tip.show(cx(q), 10, [`${q.symbol}, closed ${day(D(q.date))}`, sgn(q.pnl)])).on('pointerleave', tip.hide);
+});
+
+dash.draw('rows', el => {
+  const r = ok('holdings'); if (!r) return void el.replaceChildren();
+  el.replaceChildren(...r.map(q => { const tr = document.createElement('tr'); tr.dataset.key = q.id;
+    for (const [t, c] of [[q.symbol], [NAMES[q.account], 'l'], ['$' + usd(q.value)], [q.weight.toFixed(2) + '%'], [sgn(q.day), tone(q.day)], [sgn(q.gain), tone(q.gain)], [d3.format(',.4~f')(q.qty)], ['$' + usd(q.avg)], ['$' + usd(q.price)]]) { const td = tr.insertCell(); td.textContent = t; if (c) td.className = c; }
+    return tr; }));
+});
+</script>
