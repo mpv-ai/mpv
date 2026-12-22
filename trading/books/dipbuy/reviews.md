@@ -136,3 +136,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Mon Dec 21
 - 3:50 PM check (run at the sprint-close wake): no signal. SPY +0.5%, QQQ −0.1% (it went ex-dividend today), IWM +0.2%, SOXX −2.3%. SPY is now just 0.7% below its 200-day SMA (731.05 vs 736.18), but all four indexes are still in downtrends and none is oversold, so there is nothing to buy. Book flat, $2,936.08 cash.
+
+## Tue Dec 22
+- 3:50 PM check (run at the sprint-close wake): no signal. A pullback: SPY −0.5%, QQQ −1.4%, IWM −0.8%, SOXX −4.9%. SOXX's RSI(2) fell to 20.5, but it is 14% below its 200-day SMA, and all four indexes are still in downtrends, so there is nothing to buy. Book flat, $2,936.08 cash.
