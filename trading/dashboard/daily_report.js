@@ -56,6 +56,7 @@ const books = {
 };
 // The live account is walked back from today's cash and shares through the filled orders.
 const orders = rd("live/ledger.json").filter(o => o.symbol && o.quantity);
+const dividends = rd("dashboard/dividends.json");
 function liveAt(d) {
   let cash = inp.live.cash; const q = {};
   for (const [s, p] of Object.entries(inp.live.positions)) q[s] = p.qty;
@@ -63,6 +64,8 @@ function liveAt(d) {
     const k = o.side === "buy" ? 1 : -1;
     cash += k * o.quantity * o.price + (o.fees || 0); q[o.symbol] = (q[o.symbol] || 0) - k * o.quantity;
   }
+  // Dividends count from the day they were paid. Add new ones to dividends.json (public per-share amounts).
+  for (const v of dividends) if (v.paid > d) cash -= v.perShare * (inp.live.positions[v.symbol]?.qty || 0);
   return Object.entries(q).reduce((n, [s, x]) => Math.abs(x) < 1e-4 ? n : n + x * px(d, s), cash);
 }
 const nav = [], summary = [], holdings = [], trades = [...trips(books.sprint.l, "sprint"), ...trips(books.dipbuy.l, "dipbuy")];
