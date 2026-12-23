@@ -67,3 +67,22 @@ This is the Connors RSI(2) pullback rule. It was published years ago, so these r
 - Signals are checked about 3:50 PM ET using the live price. Orders are fractional market buys or sells in regular hours.
 - The backtest fills at the official close, so real fills at 3:55 will differ slightly.
 - In a cash account each sleeve buys with settled cash. Sale proceeds settle the next day.
+
+# Growth book research (Dec 22, 2026)
+
+Question: can a rules-based ETF book average 20% a year? Run `python3 trading/research/growth_backtest.py` and `growth_stress.py`.
+
+**Rule chosen:** monthly, 70% QLD while QQQ is above its 200-day average, 30% UGL while GLD is above its own, the rest in T-bills. Signals use the close, trades fill one day later, and each side costs 0.03%.
+
+| 2009 to Dec 2026 | Return a year | Worst drop | Worst year | Years at 20%+ | Losing years |
+|---|---|---|---|---|---|
+| Growth rule (70/30) | 22.0% | −41.1% | −17.6% | 10 of 18 | 4 |
+| QQQ, buy and hold | 19.7% | −35.1% | −32.6% | 9 of 18 | 2 |
+| SPY, buy and hold | 13.7% | −33.7% | −18.2% | 7 of 18 | 3 |
+| QLD, buy and hold | 35.9% | −63.6% | −60.4% | 12 of 18 | 2 |
+
+- **Robustness:** averages of 100 to 250 days with 50% to 100% in QLD gave 16.5% to 25.1% a year. Trading 5, 10 or 15 days later gave 20.6% to 23.4%.
+- **Stress test, 1972 to 2026:** the same rule on 2x S&P 500 and 2x gold (monthly average prices, estimated borrowing costs and fees, an extra month of delay) returned 16.5% a year with a −36.6% drop. The S&P 500 itself returned 11.1%.
+- **Risk-adjusted, it is no better than QQQ** (Sharpe 0.86 against 0.93). The higher return comes from leverage and from tech's strong run. The rule's benefit is a much smaller loss in years like 2022.
+- **Data faults handled:** Robinhood's dividend-adjusted prices subtract dividends, so old values go negative. Total returns were rebuilt from split-only prices plus dividends. Dividends before about 2014 are missing, which slightly understates every row. A few 2008 to 2010 split errors in SSO, UPRO and QLD were replaced with the index move times the leverage.
+- `data/GLD_1d.csv` holds closes only; its open, high and low repeat the close.

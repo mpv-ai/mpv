@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2026-12-22",
+    "action": "buy",
+    "asset": "etf",
+    "symbol": "SGOV",
+    "qty": 99,
+    "price": 100.32,
+    "priceSource": "Robinhood after-hours ask, about 7:00 PM ET Tue Dec 22",
+    "thesis": "Opening position. QQQ and GLD are both below their 200-day averages, so the rule holds only T-bills. Next check Dec 31.",
+    "by": "growth rule"
+  }
+]

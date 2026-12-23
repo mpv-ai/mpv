@@ -1,0 +1,11 @@
+{
+  "name": "Growth trend",
+  "mode": "PAPER",
+  "startingCash": 10000,
+  "benchmark": "SPY",
+  "targetAnnualReturn": 0.2,
+  "noMargin": true,
+  "noNakedShortOptions": true,
+  "rule": "On the last trading day of each month, about 3:40 PM ET: put 70% in QLD if QQQ is above its 200-day average, and 30% in UGL if GLD is above its 200-day average. Whatever is switched off goes in SGOV. No trades between checks. Signals: trading/research/growth_signal.js.",
+  "review": "Judge after at least 12 months, not before. Stop and review with the user at a 45% drop from the high, which is worse than the backtest's 41%."
+}

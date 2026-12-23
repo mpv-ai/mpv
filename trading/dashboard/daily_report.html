@@ -9,7 +9,7 @@
 .tr p{margin:0;max-width:72ch;line-height:1.5}
 .tr .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);margin-bottom:14px}
 .tr .lead{font-size:18px}
-.tr .cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.tr .cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
 .tr .two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .tr .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
 .tr .kind{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
@@ -54,6 +54,13 @@
       <dt>SPY, same period</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=long" data-field="spy">—</dd>
       <dt>Worst drop from a high</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=long" data-field="maxDrawdown">—</dd>
       <dt>Held in cash</dt><dd data-draw="v" data-fmt="share" data-source="summary" data-where="account=long" data-field="cashPct">—</dd></dl></div>
+    <div class="card" id="card-growth" data-embeddable><h3>Growth trend</h3><span class="kind">Paper, aims for 20% a year</span>
+      <div class="big" data-draw="v" data-fmt="usd" data-source="summary" data-where="account=growth" data-field="value">—</div>
+      <div><span data-draw="v" data-fmt="sgn" data-source="summary" data-where="account=growth" data-field="day">—</span> today</div>
+      <dl><dt>Since Dec 22</dt><dd data-draw="v" data-fmt="pct" data-source="summary" data-where="account=growth" data-field="ret">—</dd>
+      <dt>SPY, same period</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=growth" data-field="spy">—</dd>
+      <dt>Worst drop from a high</dt><dd data-draw="v" data-fmt="pct0" data-source="summary" data-where="account=growth" data-field="maxDrawdown">—</dd>
+      <dt>Held in cash</dt><dd data-draw="v" data-fmt="share" data-source="summary" data-where="account=growth" data-field="cashPct">—</dd></dl></div>
     <div class="card" id="card-dipbuy" data-embeddable><h3>Dip-buy</h3><span class="kind">Paper</span>
       <div class="big" data-draw="v" data-fmt="usd" data-source="summary" data-where="account=dipbuy" data-field="value">—</div>
       <div><span data-draw="v" data-fmt="sgn" data-source="summary" data-where="account=dipbuy" data-field="day">—</span> today</div>
@@ -73,11 +80,12 @@
 
 <section>
   <h2 id="returns">Return since each account started, against SPY</h2>
-  <p class="sub">All four charts share one scale. Accounts holding mostly cash move less than SPY in both directions.</p>
+  <p class="sub">All these charts share one scale. Accounts holding mostly cash move less than SPY in both directions.</p>
   <div class="key"><span><i style="background:var(--dash-acct)" class="kacct"></i>Account</span><span><i style="background:var(--cds-chart-muted)"></i>SPY</span></div>
   <div class="two">
     <div class="card" id="nav-live" data-embeddable><h3>Robinhood ••3612</h3><div class="plot" style="min-height:210px" data-draw="nav" data-acct="live" data-source="nav"></div></div>
     <div class="card" id="nav-long" data-embeddable><h3>Long-term portfolio</h3><div class="plot" style="min-height:210px" data-draw="nav" data-acct="long" data-source="nav"></div></div>
+    <div class="card" id="nav-growth" data-embeddable><h3>Growth trend</h3><div class="plot" style="min-height:210px" data-draw="nav" data-acct="growth" data-source="nav"></div></div>
     <div class="card" id="nav-dipbuy" data-embeddable><h3>Dip-buy</h3><div class="plot" style="min-height:210px" data-draw="nav" data-acct="dipbuy" data-source="nav"></div></div>
     <div class="card" id="nav-sprint" data-embeddable><h3>Sprint day trading</h3><div class="plot" style="min-height:210px" data-draw="nav" data-acct="sprint" data-source="nav"></div></div>
   </div>
@@ -90,6 +98,12 @@
     <div class="card" id="sig-trend" data-embeddable><h3>Distance from the 200-day average</h3><div class="plot" style="min-height:200px" data-draw="gap" data-source="signals"></div></div>
     <div class="card" id="sig-rsi" data-embeddable><h3>2-day RSI</h3><div class="plot" style="min-height:200px" data-draw="rsi" data-source="signals"></div></div>
   </div>
+</section>
+
+<section>
+  <h2 id="growth">What the Growth trend book should hold</h2>
+  <p class="sub">On the last trading day of each month it puts 70% in QLD (twice the Nasdaq-100’s daily move) if QQQ is above its 200-day average, and 30% in UGL (twice gold’s) if GLD is. The rest waits in T-bills.</p>
+  <div class="card" id="growth-trend" data-embeddable><h3>Distance from the 200-day average</h3><div class="plot" style="min-height:130px" data-draw="growthgap" data-source="trend"></div></div>
 </section>
 
 <section>
@@ -121,7 +135,7 @@
 <details><summary>How these numbers are worked out</summary><ul>
   <li>Values use the last regular-session price at 4:00 PM ET, so they can differ slightly from what Robinhood shows after hours.</li>
   <li>The real account's history is rebuilt from today's shares and cash and the filled orders. It assumes no deposits or withdrawals since Oct 12. Dividends received since then count as if they were there from the start, a difference of a few dollars.</li>
-  <li>The paper books don't collect dividends, and SPY's line leaves them out too. This understates the long-term portfolio, which holds bond funds.</li>
+  <li>The paper books don't collect dividends, and SPY's line leaves them out too. This understates the long-term portfolio, which holds bond funds, and Growth trend while it sits in T-bills.</li>
   <li>Past Bitcoin and Ether prices are estimated from the IBIT and ETHA funds. Together they are about 2% of the long-term portfolio.</li>
   <li>The Robinhood account holds real money. Nothing on this page places orders.</li>
 </ul></details>
@@ -133,7 +147,7 @@ const usd = d3.format(',.2f'), tone = x => x > 0 ? 'up' : x < 0 ? 'down' : '';
 const sgn = x => (x > 0 ? '+$' : x < 0 ? '−$' : '$') + usd(Math.abs(x));
 const pc = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(2) + '%';
 const day = d3.utcFormat('%b %-d'), D = s => new Date(s + 'T00:00:00Z');
-const A = 'var(--dash-acct)', NAMES = {live: 'Robinhood ••3612', long: 'Long-term', dipbuy: 'Dip-buy', sprint: 'Sprint'};
+const A = 'var(--dash-acct)', NAMES = {live: 'Robinhood ••3612', long: 'Long-term', dipbuy: 'Dip-buy', growth: 'Growth trend', sprint: 'Sprint'};
 document.querySelectorAll('.tr').forEach(e => e.style.setProperty('--dash-acct', dash.colors[0]));
 
 dash.draw('v', el => {
@@ -152,7 +166,7 @@ dash.draw('takeaway', el => {
   el.textContent = (buy.length ? `The dip-buy rule has a buy signal on ${buy.map(x => x.index).join(' and ')}.`
     : up.length ? `The dip-buy rule has no signal: ${up.map(x => x.index).join(', ')} ${up.length > 1 ? 'are' : 'is'} in an uptrend but not oversold.`
     : `The dip-buy rule is still blocked, with all four indexes below their 200-day averages; ${near.index} is closest, ${Math.abs(near.gap).toFixed(2)}% under.`)
-    + (beat ? ` ${beat === 4 ? 'All four accounts are' : beat + ' of 4 accounts are'} ahead of SPY since they started, though they held a lot of cash or bonds, so this isn’t proof of skill.` : ' No account is ahead of SPY since it started.');
+    + (beat ? ` ${beat === s.length ? 'All ' + s.length + ' accounts are' : beat + ' of ' + s.length + ' accounts ' + (beat === 1 ? 'is' : 'are')} ahead of SPY since they started, though they held a lot of cash or bonds, so this isn’t proof of skill.` : ' No account is ahead of SPY since it started.');
 });
 
 function tipOn(el) { const t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.append(t);
@@ -171,8 +185,8 @@ dash.draw('nav', el => {
   const yt = y.ticks(4);
   svg.append('g').selectAll('line').data(yt).join('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y).attr('y2', y).style('stroke', q => q ? 'var(--cds-chart-grid)' : 'var(--cds-chart-reference)');
   svg.append('g').selectAll('text').data(yt).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '.32em').attr('text-anchor', 'end').text(q => (q < 0 ? '−' : '') + Math.abs(q) + '%');
-  const xt = [r[0], r[r.length >> 1], L];
-  svg.append('g').selectAll('text').data(xt).join('text').attr('x', q => x(D(q.date))).attr('y', h - 6).attr('text-anchor', (q, i) => ['start', 'middle', 'end'][i]).text(q => day(D(q.date)));
+  const xt = r.length > 2 ? [r[0], r[r.length >> 1], L] : r.length === 2 ? [r[0], , L].filter(Boolean) : [L], xa = xt.length > 2 ? ['start', 'middle', 'end'] : xt.length === 2 ? ['start', 'end'] : ['middle'];
+  svg.append('g').selectAll('text').data(xt).join('text').attr('x', q => x(D(q.date))).attr('y', h - 6).attr('text-anchor', (q, i) => xa[i]).text(q => day(D(q.date)));
   const line = k => d3.line(q => x(D(q.date)), q => y(q[k]))(r);
   for (const [k, c] of [['spy', 'var(--cds-chart-muted)'], ['ret', A]]) {
     svg.append('path').attr('d', line(k)).attr('fill', 'none').attr('stroke-linejoin', 'round').attr('stroke-width', 2).style('stroke', c);
@@ -189,9 +203,9 @@ dash.draw('nav', el => {
     .on('pointerleave', () => { cur.style('visibility', 'hidden'); tip.hide(); });
 });
 
-function strip(el, k, dom, zone, fmt, zoneText, name) {
-  const r = ok('signals'); if (!r) return fail(el, 'signals');
-  const h = 200, m = {t: 30, r: 58, b: 12, l: 52}, [svg, w] = svgIn(el, h, name + ': ' + r.map(q => q.index + ' ' + fmt(q[k])).join(', '));
+function strip(el, k, dom, zone, fmt, zoneText, name, src = 'signals', h = 200) {
+  const r = ok(src); if (!r) return fail(el, src);
+  const m = {t: 30, r: 58, b: 12, l: 52}, [svg, w] = svgIn(el, h, name + ': ' + r.map(q => q.index + ' ' + fmt(q[k])).join(', '));
   const D0 = dom(r), x = d3.scaleLinear(D0, [m.l, w - m.r]).clamp(true), y = d3.scalePoint(r.map(q => q.index), [m.t + 20, h - m.b - 14]);
   const z = zone(D0);
   svg.append('rect').attr('x', x(z[0])).attr('width', x(z[1]) - x(z[0])).attr('y', m.t).attr('height', h - m.t - m.b).attr('rx', 3).style('fill', 'var(--color-ok)').style('opacity', .16);
@@ -203,9 +217,10 @@ function strip(el, k, dom, zone, fmt, zoneText, name) {
   g.append('circle').attr('cx', q => x(q[k])).attr('r', 6).style('fill', A).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
   g.append('text').attr('class', 'strong').attr('x', w).attr('dy', '.32em').attr('text-anchor', 'end').text(q => fmt(q[k]));
   const tip = tipOn(el);
-  g.append('rect').attr('y', -16).attr('width', w).attr('height', 32).attr('fill', 'transparent').on('pointermove pointerdown', (e, q) => tip.show(d3.pointer(e, svg.node())[0], y(q.index) - 40, [`${q.index} $${usd(q.close)}, ${pc(q.day)} today`, `200-day average $${usd(q.avg200)}`, `2-day RSI ${q.rsi2}`, `${q.state} (buys ${q.buys})`])).on('pointerleave', tip.hide);
+  g.append('rect').attr('y', -16).attr('width', w).attr('height', 32).attr('fill', 'transparent').on('pointermove pointerdown', (e, q) => tip.show(d3.pointer(e, svg.node())[0], y(q.index) - 40, [`${q.index} $${usd(q.close)}, ${pc(q.day)} today`, `200-day average $${usd(q.avg200)}`, ...(q.rsi2 == null ? [q.state] : [`2-day RSI ${q.rsi2}`, `${q.state} (buys ${q.buys})`])])).on('pointerleave', tip.hide);
 }
 dash.draw('gap', el => strip(el, 'gap', r => [Math.min(-5, d3.min(r, q => q.gap) * 1.1), Math.max(5, d3.max(r, q => q.gap) * 1.1)], d => [0, d[1]], pc, 'Uptrend', 'Distance from 200-day average'));
+dash.draw('growthgap', el => strip(el, 'gap', r => [Math.min(-5, d3.min(r, q => q.gap) * 1.1), Math.max(5, d3.max(r, q => q.gap) * 1.1)], d => [0, d[1]], pc, 'Uptrend', 'Distance from 200-day average', 'trend', 130));
 dash.draw('rsi', el => strip(el, 'rsi2', () => [0, 100], () => [0, 10], x => x.toFixed(1), 'Oversold, under 10', '2-day RSI'));
 
 dash.draw('move', el => {

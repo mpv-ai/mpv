@@ -3,7 +3,7 @@
 // Builds the data files behind the private "Daily trading report" page.
 // Usage: node trading/dashboard/daily_report.js <input.json> <outdir>
 // input: { date, asOf, px: {SYM: close}, prev?: {date, px}, live: {cash, positions: {SYM: {qty, avg}}} }
-//   px needs VTI VXUS BND SGOV CB GD COP SPY QQQ IWM SOXX BTC ETH, plus any 3x ETF the dip-buy book holds.
+//   px needs VTI VXUS BND SGOV CB GD COP SPY QQQ IWM SOXX BTC ETH GLD QLD UGL, plus any 3x ETF the dip-buy book holds.
 // Output holds real account values: write it to the scratchpad, never into git.
 // closes.json (public prices only) is updated in place and is safe to commit.
 const fs = require("fs"), path = require("path");
@@ -51,6 +51,7 @@ function trips(ledger, book) {
 const books = {
   live: { start: "2026-10-12" }, long: { start: "2026-10-09", cap: 100000, l: rd("ledger.json") },
   dipbuy: { start: "2026-10-29", cap: 3000, l: rd("books/dipbuy/ledger.json"), h: rd("books/dipbuy/history.json") },
+  growth: { start: "2026-12-22", cap: 10000, l: rd("books/growth/ledger.json") },
   sprint: { start: "2026-10-12", cap: 10000, l: rd("books/sprint/ledger.json"), h: rd("books/sprint/history.json") },
 };
 // The live account is walked back from today's cash and shares through the filled orders.
@@ -69,19 +70,19 @@ for (const [id, b] of Object.entries(books)) {
   const ds = days.filter(d => d >= b.start), vals = {};
   for (const d of ds) {
     if (id === "live") vals[d] = liveAt(d);
-    else if (d === b.start) vals[d] = b.cap;
+    else if (d === b.start && d !== last) vals[d] = b.cap;
     else {
       const r = replay(b.l, b.cap, d), rec = b.h && b.h.find(x => x.date === d);
       vals[d] = rec ? rec.total : Object.keys(r.pos).length ? mark(r, d) : r.cash;
     }
   }
-  const v0 = vals[b.start], s0 = px(b.start, "SPY"); let peak = -Infinity, dd = 0;
+  const v0 = b.cap || vals[b.start], s0 = px(b.start, "SPY"); let peak = -Infinity, dd = 0;
   for (const d of ds) {
     peak = Math.max(peak, vals[d]); dd = Math.min(dd, vals[d] / peak - 1);
     nav.push({ account: id, date: d, value: r2(vals[d]), ret: pct(vals[d], v0), spy: pct(px(d, "SPY"), s0) });
   }
   const now = id === "live" ? { cash: inp.live.cash, pos: Object.fromEntries(Object.entries(inp.live.positions).map(([s, p]) => [s, { qty: p.qty, cost: p.qty * p.avg }])) } : replay(b.l, b.cap, last);
-  const v = vals[last], y = vals[prevDay], tr = trades.filter(t => t.book === id);
+  const v = vals[last], y = vals[prevDay] || v0, tr = trades.filter(t => t.book === id);
   if (Math.abs(mark(now, last) - v) > 0.02) die(`${id}: cash plus positions ${mark(now, last)} is not the value ${v}`);
   for (const [s, p] of Object.entries(now.pos)) {
     const c = px(last, s), c0 = px(prevDay, s);
@@ -99,6 +100,11 @@ const signals = [["SPY", "UPRO"], ["QQQ", "TQQQ"], ["IWM", "TNA"], ["SOXX", "SOX
   const i = c.length - 1, a = sma(c, 200, i), r = rsi(c, 2)[i];
   return { index: s, buys, close: r2(c[i]), avg200: r2(a), gap: pct(c[i], a), rsi2: Math.round(r * 10) / 10, day: pct(c[i], c[i - 1]), state: c[i] > a ? (r < 10 ? "Buy signal" : "Uptrend, waiting for a dip") : "Blocked: below its 200-day average" };
 });
+const trend = [["QQQ", "QLD", 70], ["GLD", "UGL", 30]].map(([s, buys, share]) => {
+  const c = load(`${s}_1d.csv`).filter(x => x.date < last).map(x => x.close); c.push(px(last, s));
+  const i = c.length - 1, a = sma(c, 200, i);
+  return { index: s, buys, share, close: r2(c[i]), avg200: r2(a), gap: pct(c[i], a), day: pct(c[i], c[i - 1]), state: c[i] > a ? `Uptrend: holds ${share}% ${buys}` : `Downtrend: holds T-bills, not ${buys}` };
+});
 for (const t of trades) delete t.raw;
-for (const [f, rows] of Object.entries({ summary, nav, holdings, trades, signals })) fs.writeFileSync(path.join(out, f + ".json"), JSON.stringify({ rows, meta: [{ label: "Prices as of", value: inp.asOf }] }));
+for (const [f, rows] of Object.entries({ summary, nav, holdings, trades, signals, trend })) fs.writeFileSync(path.join(out, f + ".json"), JSON.stringify({ rows, meta: [{ label: "Prices as of", value: inp.asOf }] }));
 console.table(summary); console.table(signals); console.table(holdings); console.log(trades.length, "trades;", nav.length, "nav rows");
