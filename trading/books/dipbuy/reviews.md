@@ -142,3 +142,6 @@ Rule: see policy.json and trading/research/README.md. $3,000 book, about $750 pe
 
 ## Wed Dec 23
 - 3:50 PM check (run at the sprint-close wake): no signal. SPY +0.7%, QQQ +1.0%, IWM +0.4%, SOXX +1.1%. SPY is 0.4% below its 200-day SMA (733.59 vs 736.71), but all four indexes are still in downtrends and none is oversold, so there is nothing to buy. Book flat, $2,936.08 cash.
+
+## Thu Dec 24 (early close, 1:00 PM ET)
+- 12:45 PM check (run early for the short session): no signal. SPY +0.7%, QQQ +0.5%, IWM +0.6%, SOXX −0.8%. SPY is back above its 200-day SMA (739.26 vs 737.03), so UPRO can be bought again, but only when SPY's RSI(2) drops below 10; it is 92 now. The other three indexes are still in downtrends. Book flat, $2,936.08 cash.
